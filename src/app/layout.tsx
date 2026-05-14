@@ -1,11 +1,14 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Toaster } from "sonner";
+import { PWARegister } from "@/components/PWARegister";
 import "./globals.css";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://shotcutcrew.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  applicationName: "ShotcutCrew",
+  manifest: "/manifest.webmanifest",
   title: {
     default: "ShotcutCrew | AI-Enabled Creative Production Marketplace",
     template: "%s | ShotcutCrew"
@@ -14,6 +17,22 @@ export const metadata: Metadata = {
   keywords: ["photography", "videography", "production crew", "creative marketplace", "book photographers", "find videographers", "ShotcutCrew"],
   authors: [{ name: "ShotcutCrew Team" }],
   creator: "ShotcutCrew",
+  icons: {
+    icon: [
+      { url: "/icon.png", sizes: "300x300", type: "image/png" },
+      { url: "/logo.jpg", sizes: "1024x1024", type: "image/jpeg" },
+    ],
+    apple: [{ url: "/icon.png", sizes: "300x300", type: "image/png" }],
+    shortcut: ["/icon.png"],
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "ShotcutCrew",
+  },
+  formatDetection: {
+    telephone: false,
+  },
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -49,6 +68,14 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#fffcf8",
+  colorScheme: "light",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -57,6 +84,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="light">
       <body className="font-sans antialiased text-stone-900 bg-[#fffcf8] selection:bg-orange-500/30">
+        <PWARegister />
         {children}
         <Toaster richColors position="bottom-right" />
       </body>
